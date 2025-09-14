@@ -1,0 +1,47 @@
+package Models;
+import java.util.ArrayList;
+
+public class CatalogoProductos {
+	
+	private static CatalogoProductos instance;
+	private ArrayList<Producto> productos;
+	
+	private CatalogoProductos() {
+		this.productos = new ArrayList<>();
+	}
+	
+	public static CatalogoProductos getInstance(){ //Aplicación Patron Singleton
+		if(instance == null) {
+			instance = new CatalogoProductos();
+		}
+		return instance;
+	}
+	
+	public Producto buscarProducto(String sku) {
+		for (Producto producto : this.productos) {
+			if(producto.getSku().equals(sku)) {
+				return producto;
+			}
+		}
+		return null;	
+	}
+	
+	public boolean agregarProducto(String nombre, String sku, float precioUnitario) {
+		Producto producto = buscarProducto(sku);
+		if (producto == null) {
+			this.productos.add(new Producto(nombre, sku, precioUnitario));
+			return true;
+		}else {
+			return false; //En este caso el producto ya existe (o al menos el SKU)
+		}
+	}
+	
+	public String listarProductos() {
+		String mensajeListaProductos = "Los productos existentes son: \n\n";
+		for (Producto producto : this.productos) {
+			mensajeListaProductos += producto;
+		}
+		return mensajeListaProductos;
+	}
+
+}

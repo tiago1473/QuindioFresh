@@ -1,0 +1,24 @@
+package Controllers;
+import java.util.ArrayList;
+import Models.Pedido;
+
+public class Minimercado {
+	
+	private ArrayList<Pedido> pedidos;
+	
+	public Minimercado() {
+		this.pedidos = new ArrayList<>();
+	}
+	
+	public void agregarPedido(Pedido pedido) {
+		this.pedidos.add(pedido);
+	}
+
+	public ArrayList<Pedido> getPedidos() {
+		return this.pedidos;
+	}
+
+	public void setPedidos(ArrayList<Pedido> pedidos) {
+		this.pedidos = pedidos;
+	}
+}

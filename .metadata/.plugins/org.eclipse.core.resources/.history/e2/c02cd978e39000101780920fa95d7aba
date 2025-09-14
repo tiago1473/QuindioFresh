@@ -1,0 +1,8 @@
+package Interfaces;
+
+public class MetodoPago {
+	
+	void procesarPago(float valor) {
+	}
+
+}

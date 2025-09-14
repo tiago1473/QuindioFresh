@@ -1,0 +1,81 @@
+package Models;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+public class Pedido {
+	
+	private String id;
+	private LocalDateTime fecha;
+	private Cliente cliente;
+	private ArrayList<ItemPedido> productosPedido;
+	private String direccion;
+	private String nota;
+	private boolean codigoDescuento;
+	
+	public Pedido(PedidoBuilder builder) {
+		this.id = builder.id;
+		this.fecha = builder.fecha;
+		this.cliente = builder.cliente;
+		this.productosPedido = new ArrayList<>();
+		this.direccion = builder.direccion;
+		this.nota = builder.nota;
+		this.codigoDescuento = builder.codigoDescuento;
+	}
+
+	public String getId() {
+		return this.id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public LocalDateTime getFecha() {
+		return this.fecha;
+	}
+
+	public void setFecha(LocalDateTime fecha) {
+		this.fecha = fecha;
+	}
+
+	public Cliente getCliente() {
+		return this.cliente;
+	}
+
+	public void setCliente(Cliente cliente) {
+		this.cliente = cliente;
+	}
+
+	public ArrayList<ItemPedido> getProductosPedido() {
+		return this.productosPedido;
+	}
+
+	public void setProductosPedido(ArrayList<ItemPedido> productosPedido) {
+		this.productosPedido = productosPedido;
+	}
+
+	public String getDireccion() {
+		return this.direccion;
+	}
+
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
+
+	public String getNota() {
+		return this.nota;
+	}
+
+	public void setNota(String nota) {
+		this.nota = nota;
+	}
+
+	public boolean isCodigoDescuento() {
+		return this.codigoDescuento;
+	}
+
+	public void setCodigoDescuento(boolean codigoDescuento) {
+		this.codigoDescuento = codigoDescuento;
+	}
+
+}

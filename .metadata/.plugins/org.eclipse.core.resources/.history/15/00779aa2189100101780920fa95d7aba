@@ -1,0 +1,43 @@
+package Models;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+public class PedidoBuilder {
+	
+	private static int contadorPedidos = 1;
+	String id;
+	LocalDateTime fecha;
+	Cliente cliente;
+	ArrayList<ItemPedido> productosPedido;
+	String direccion;
+	String nota;
+	boolean codigoDescuento;
+	
+	public PedidoBuilder(Cliente cliente, ArrayList<ItemPedido> productosPedido) {
+		this.id = "Pedido # " + contadorPedidos;
+		contadorPedidos += 1;
+		this.fecha = LocalDateTime.now();
+		this.cliente = cliente;
+		this.productosPedido = productosPedido;
+	}
+	
+	public PedidoBuilder withDireccion(String direccion) {
+		this.direccion = direccion;
+		return this; //Retorno del propio PedidoBuilder
+	}
+	
+	public PedidoBuilder withNota(String nota) {
+		this.nota = nota;
+		return this;
+	}
+	
+	public PedidoBuilder withCodigoDescuento() {
+		this.codigoDescuento = true;
+		return this;
+	}
+	
+	public Pedido build(){
+		return new Pedido(this);
+	}
+	
+}
